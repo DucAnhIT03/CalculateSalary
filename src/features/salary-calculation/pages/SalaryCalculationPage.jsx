@@ -72,7 +72,8 @@ const SalaryCalculationPage = () => {
   };
 
   const handleCustomInsuranceChange = (e) => {
-    setCustomInsuranceSalary(e.target.value);
+    const rawValue = e.target.value.replace(/[^\d]/g, '');
+    setCustomInsuranceSalary(rawValue);
   };
 
   return (
@@ -158,7 +159,7 @@ const SalaryCalculationPage = () => {
                 value: 'custom',
                 input: {
                   placeholder: '(VNĐ)',
-                  value: customInsuranceSalary,
+                  value: customInsuranceSalary ? formatCurrency(customInsuranceSalary) : '',
                   onChange: handleCustomInsuranceChange,
                 },
               },
